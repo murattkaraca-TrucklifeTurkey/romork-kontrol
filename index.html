@@ -18,7 +18,7 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
 .up{text-transform:uppercase;font-weight:700;letter-spacing:.5px}
 .dbar{display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:2px solid #bfdbfe;border-radius:10px;padding:11px}
 .btnsm{background:#1e3a8a;color:#fff;border:none;padding:9px 13px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
-.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .chip{padding:12px 10px;border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-size:14px;font-weight:700;color:#0f172a;cursor:pointer;text-align:center;line-height:1.3}
 .stack .chip{text-align:left;padding:13px 14px;font-size:15px}
@@ -48,7 +48,7 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
 <div class="wrap">
   <div class="hdr">
     <h1>🚛 Römork Kontrol Bildirimi</h1>
-    <p>Hızlı Envanter ve Durum Rapor Formu (v5)</p>
+    <p>Hızlı Envanter ve Durum Rapor Formu (v6)</p>
   </div>
 
   <div class="card">
@@ -68,9 +68,12 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
   </div>
 
   <div class="card">
-    <div class="ttl">2. Römork ve İşlem</div>
+    <div class="ttl">2. Römork, Konum ve İşlem</div>
     <label>Römork Plakası (Zorunlu)</label>
     <input type="text" id="rPlate" placeholder="Örn: 34 RBV 944" class="up">
+
+    <label>Yer / Konum (İsteğe Bağlı)</label>
+    <input type="text" id="loc" placeholder="Örn: Polonya BSH, Romanya Arad, Halkalı">
 
     <label>Yapılan İşlem</label>
     <div class="stack" id="actGrp">
@@ -79,13 +82,10 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
       <button type="button" class="chip" onclick="setAct(this,'Boş Römork Teslim Alındı')">Boş Römork Teslim Alındı</button>
       <button type="button" class="chip" onclick="setAct(this,'Boş Römork Bırakıldı')">Boş Römork Bırakıldı</button>
     </div>
-
-    <label>Yer / Konum (İsteğe Bağlı)</label>
-    <input type="text" id="loc" placeholder="Örn: Slovakya, Romanya Arad, Halkalı">
   </div>
 
   <div class="card">
-    <div class="ttl">3. Römork İçi Envanter</div>
+    <div class="ttl">3. Römork Durumu</div>
     <div class="row"><div class="lbl">Spanzet (Kayış)</div><div class="ctrls"><button type="button" class="step" onclick="chg('spanzet',-1)">−</button><input type="number" id="spanzet" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('spanzet',1)">+</button></div></div>
     <div class="row"><div class="lbl">Gerdirme Makinası<span class="sub">Cırcır mekanizması</span></div><div class="ctrls"><button type="button" class="step" onclick="chg('gerdirme',-1)">−</button><input type="number" id="gerdirme" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('gerdirme',1)">+</button></div></div>
     <div class="row"><div class="lbl">Köşebent</div><div class="ctrls"><button type="button" class="step" onclick="chg('kosebent',-1)">−</button><input type="number" id="kosebent" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('kosebent',1)">+</button></div></div>
@@ -105,7 +105,7 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
   </div>
 
   <div class="card">
-    <div class="ttl">4. Açıklama / Arıza ve Eksikler</div>
+    <div class="ttl">4. Açıklama / Arıza Notu</div>
     <label>Arıza, Hasar veya Eksik Notu (İsteğe Bağlı)</label>
     <textarea id="extra" rows="3" placeholder="Varsa çatı halatı, tente rayı, lastik, mühür veya eksik ekipman detaylarını buraya yazın..."></textarea>
   </div>
@@ -181,17 +181,22 @@ function makeTxt() {
   var L = [
     "*RÖMORK KONTROL BİLDİRİMİ*",
     "────────────────────",
-    "*Römork Plakası:* " + rp,
-    "*İşlem:* " + act
+    "*Sürücü:* " + n,
+    "*Çekici:* " + p,
+    "*Römork:* " + rp
   ];
   if (lc) L.push("*Yer / Konum:* " + lc);
-  L.push("*Çekici:* " + p, "*Sürücü:* " + n, "────────────────────", "📦 *ENVANTER DURUMU*");
-  L.push("• Spanzet: " + (parseInt(document.getElementById("spanzet").value,10)||0) + " adet");
-  L.push("• Gerdirme Makinası: " + (parseInt(document.getElementById("gerdirme").value,10)||0) + " adet");
-  L.push("• Köşebent: " + (parseInt(document.getElementById("kosebent").value,10)||0) + " adet");
-  L.push("• Ştanga: " + (parseInt(document.getElementById("stanga").value,10)||0) + " adet");
-  L.push("• Stepne: " + (parseInt(document.getElementById("stepne").value,10)||0) + " adet");
-  L.push("• Yan Çıta: " + cTxt);
+  L.push(
+    "*İşlem:* " + act,
+    "────────────────────",
+    "📦 *RÖMORK DURUMU*",
+    "• Spanzet: " + (parseInt(document.getElementById("spanzet").value,10)||0) + " adet",
+    "• Gerdirme Makinası: " + (parseInt(document.getElementById("gerdirme").value,10)||0) + " adet",
+    "• Köşebent: " + (parseInt(document.getElementById("kosebent").value,10)||0) + " adet",
+    "• Ştanga: " + (parseInt(document.getElementById("stanga").value,10)||0) + " adet",
+    "• Stepne: " + (parseInt(document.getElementById("stepne").value,10)||0) + " adet",
+    "• Yan Çıta: " + cTxt
+  );
   var ex = document.getElementById("extra").value.trim();
   if (ex) {
     L.push("────────────────────", "📝 *AÇIKLAMA / ARIZA NOTU*", "• " + ex);
