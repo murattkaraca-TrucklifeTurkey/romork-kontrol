@@ -1,549 +1,279 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hilal Trans - Römork Kontrol Bildirimi</title>
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-dark: #172554;
-            --whatsapp: #16a34a;
-            --copy: #0284c7;
-            --danger: #dc2626;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #475569;
-            --border: #cbd5e1;
-        }
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 12px;
-            padding-bottom: 40px;
-            font-size: 16px;
-        }
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-        }
-        .header {
-            background: var(--primary);
-            color: #fff;
-            padding: 16px;
-            border-radius: 14px;
-            text-align: center;
-            margin-bottom: 14px;
-        }
-        .header h1 {
-            margin: 0;
-            font-size: 20px;
-        }
-        .header p {
-            margin: 4px 0 0;
-            font-size: 13px;
-            opacity: 0.9;
-        }
-        .card {
-            background: var(--card);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            border: 1px solid #e2e8f0;
-        }
-        .section-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-            margin: 0 0 12px 0;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-        label.field-label {
-            display: block;
-            font-weight: 700;
-            font-size: 15px;
-            margin-bottom: 6px;
-        }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 13px;
-            font-size: 17px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 12px;
-            background: #fff;
-            color: var(--text);
-            font-family: inherit;
-        }
-        input[type="text"]:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: #f8fafc;
-        }
-        .uppercase-input {
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .driver-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #eff6ff;
-            border: 2px solid #bfdbfe;
-            border-radius: 10px;
-            padding: 12px;
-        }
-        .driver-info-text {
-            font-size: 15px;
-            line-height: 1.4;
-        }
-        .btn-small {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .chip-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .chip-group.three-col {
-            grid-template-columns: 1fr 1fr 1fr;
-        }
-        .chip-btn {
-            padding: 12px 8px;
-            border: 2px solid var(--border);
-            background: #f8fafc;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-            text-align: center;
-            line-height: 1.25;
-        }
-        .chip-btn.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        .chip-btn.active-danger {
-            background: var(--danger);
-            color: #fff;
-            border-color: var(--danger);
-        }
-        .chip-btn.active-ok {
-            background: var(--whatsapp);
-            color: #fff;
-            border-color: var(--whatsapp);
-        }
-        .counter-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .counter-row:last-child {
-            border-bottom: none;
-        }
-        .counter-label {
-            font-weight: 700;
-            font-size: 16px;
-            flex: 1;
-            padding-right: 8px;
-        }
-        .counter-sub {
-            display: block;
-            font-size: 12px;
-            font-weight: 400;
-            color: var(--muted);
-        }
-        .counter-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-step {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            border: 2px solid var(--border);
-            background: #f1f5f9;
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-        }
-        .btn-step:active {
-            background: #cbd5e1;
-            transform: scale(0.95);
-        }
-        .btn-step.plus {
-            background: #dbeafe;
-            border-color: #93c5fd;
-            color: var(--primary-dark);
-        }
-        .counter-input {
-            width: 56px;
-            height: 48px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: 800;
-            margin: 0;
-            padding: 4px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            background: #fff;
-            color: var(--text);
-        }
-        .btn-main {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 800;
-            color: #fff;
-            cursor: pointer;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-main:active {
-            transform: scale(0.98);
-        }
-        .btn-whatsapp {
-            background: var(--whatsapp);
-        }
-        .btn-copy {
-            background: var(--copy);
-        }
-        .btn-reset {
-            background: #64748b;
-            padding: 12px;
-            font-size: 15px;
-        }
-        .alert-box {
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 15px;
-            text-align: center;
-            margin-bottom: 12px;
-            display: none;
-        }
-        .alert-success {
-            background: #dcfce7;
-            color: #166534;
-            border: 2px solid #86efac;
-        }
-        .alert-error {
-            background: #fee2e2;
-            color: #991b1b;
-            border: 2px solid #fca5a5;
-        }
-        .helper-note {
-            font-size: 13px;
-            color: var(--muted);
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 8px;
-            border-left: 4px solid #f59e0b;
-            margin-top: 6px;
-            line-height: 1.4;
-        }
-        .hidden {
-            display: none !important;
-        }
-        .footer {
-            text-align: center;
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hilal Trans - Römork Kontrol Bildirimi</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:12px 12px 40px;font-size:16px}
+.wrap{max-width:480px;margin:0 auto}
+.hdr{background:#1e3a8a;color:#fff;padding:15px;border-radius:14px;text-align:center;margin-bottom:12px}
+.hdr h1{margin:0;font-size:20px}
+.hdr p{margin:4px 0 0;font-size:13px;opacity:.9}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.ttl{font-size:14px;font-weight:800;color:#1e3a8a;text-transform:uppercase;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px solid #cbd5e1;border-radius:10px;margin-bottom:10px;font-family:inherit}
+.up{text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.dbar{display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:2px solid #bfdbfe;border-radius:10px;padding:11px}
+.btnsm{background:#1e3a8a;color:#fff;border:none;padding:9px 13px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.chip{padding:11px 6px;border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-size:14px;font-weight:700;color:#0f172a;cursor:pointer;text-align:center}
+.chip.act{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.chip.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+.chip.bad{background:#dc2626;color:#fff;border-color:#dc2626}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e2e8f0}
+.row:last-child{border-bottom:none}
+.lbl{font-weight:700;font-size:16px}
+.sub{display:block;font-size:12px;font-weight:400;color:#475569}
+.ctrls{display:flex;align-items:center;gap:7px}
+.step{width:46px;height:46px;border-radius:11px;border:2px solid #cbd5e1;background:#f1f5f9;font-size:25px;font-weight:800;cursor:pointer}
+.step.pl{background:#dbeafe;border-color:#93c5fd;color:#172554}
+.num{width:54px;height:46px;text-align:center;font-size:20px;font-weight:800;border:2px solid #cbd5e1;border-radius:10px;margin:0;padding:2px}
+.btnm{width:100%;padding:15px;border:none;border-radius:12px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;margin-bottom:10px}
+.wa{background:#16a34a}
+.cp{background:#0284c7}
+.rs{background:#64748b;padding:12px;font-size:15px}
+.alrt{padding:13px;border-radius:10px;font-weight:700;text-align:center;margin-bottom:12px;display:none}
+.alrt.s{background:#dcfce7;color:#166534;border:2px solid #86efac}
+.alrt.e{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5}
+.note{font-size:13px;color:#475569;background:#f8fafc;padding:9px;border-radius:8px;border-left:4px solid #f59e0b;margin-top:4px}
+.hid{display:none!important}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>🚛 Römork Kontrol Bildirimi</h1>
+    <p>Hızlı Envanter ve Arıza Rapor Formu (v2)</p>
+  </div>
 
-<div class="container">
-    <div class="header">
-        <h1>🚛 Römork Kontrol Bildirimi</h1>
-        <p>Hızlı Envanter ve Arıza Rapor Formu</p>
+  <div class="card">
+    <div class="ttl">1. Sürücü ve Çekici Bilgisi</div>
+    <div id="dSaved" class="dbar hid">
+      <div><div><strong>Sürücü:</strong> <span id="outName"></span></div><div><strong>Çekici:</strong> <span id="outPlate"></span></div></div>
+      <button type="button" class="btnsm" onclick="editDrv()">Değiştir</button>
     </div>
-
-    <div class="card">
-        <div class="section-title">1. Sürücü ve Çekici Bilgisi</div>
-
-        <div id="driverSavedView" class="driver-bar hidden">
-            <div class="driver-info-text">
-                <div><strong>Sürücü:</strong> <span id="displayDriverName"></span></div>
-                <div><strong>Çekici:</strong> <span id="displayTruckPlate"></span></div>
-            </div>
-            <button type="button" id="btnEditDriver" class="btn-small">Değiştir</button>
-        </div>
-
-        <div id="driverEditView">
-            <label class="field-label" for="driverName">Adınız Soyadınız</label>
-            <input type="text" id="driverName" placeholder="Örn: AHMET YILMAZ" class="uppercase-input">
-
-            <label class="field-label" for="truckPlate">Çekici Plakanız</label>
-            <input type="text" id="truckPlate" placeholder="Örn: 34 PBF 953" class="uppercase-input">
-
-            <button type="button" id="btnSaveDriver" class="btn-small" style="width:100%; padding:12px; font-size:16px;">
-                💾 Bilgilerimi Telefona Kaydet
-            </button>
-            <div class="helper-note">
-                Bilgileriniz sadece kendi telefonunuzda saklanır, bir daha yazmanız gerekmez.
-            </div>
-        </div>
+    <div id="dEdit">
+      <label>Adınız Soyadınız</label>
+      <input type="text" id="dName" placeholder="Örn: AHMET YILMAZ" class="up">
+      <label>Çekici Plakanız</label>
+      <input type="text" id="tPlate" placeholder="Örn: 34 PBF 953" class="up">
+      <button type="button" class="btnsm" style="width:100%;padding:12px;font-size:16px" onclick="saveDrv()">💾 Bilgilerimi Telefona Kaydet</button>
+      <div class="note">Bilgileriniz sadece kendi telefonunuzda saklanır.</div>
     </div>
+  </div>
 
-    <div class="card">
-        <div class="section-title">2. Römork ve İşlem</div>
-
-        <label class="field-label" for="trailerPlate">Römork Plakası (Zorunlu)</label>
-        <input type="text" id="trailerPlate" placeholder="Örn: 34 RBV 944" class="uppercase-input">
-
-        <label class="field-label">Yapılan İşlem</label>
-        <div class="chip-group three-col" id="actionGroup">
-            <button type="button" class="chip-btn active" data-action="Boşaltma Sonrası">Boşaltma<br>Sonrası</button>
-            <button type="button" class="chip-btn" data-action="Yükleme Sonrası">Yükleme<br>Sonrası</button>
-            <button type="button" class="chip-btn" data-action="Hazır Dorse Teslim">Hazır Dorse<br>Teslim</button>
-        </div>
-
-        <label class="field-label" for="locationInfo">Yer / Konum (İsteğe Bağlı)</label>
-        <input type="text" id="locationInfo" placeholder="Örn: Slovakya, Romanya Arad, Halkalı Tren">
+  <div class="card">
+    <div class="ttl">2. Römork ve İşlem</div>
+    <label>Römork Plakası (Zorunlu)</label>
+    <input type="text" id="rPlate" placeholder="Örn: 34 RBV 944" class="up">
+    <label>Yapılan İşlem</label>
+    <div class="grid3" id="actGrp">
+      <button type="button" class="chip act" onclick="setAct(this,'Boşaltma Sonrası')">Boşaltma<br>Sonrası</button>
+      <button type="button" class="chip" onclick="setAct(this,'Yükleme Sonrası')">Yükleme<br>Sonrası</button>
+      <button type="button" class="chip" onclick="setAct(this,'Hazır Dorse Teslim')">Hazır Dorse<br>Teslim</button>
     </div>
+    <label>Yer / Konum (İsteğe Bağlı)</label>
+    <input type="text" id="loc" placeholder="Örn: Slovakya, Romanya Arad">
+  </div>
 
-    <div class="card">
-        <div class="section-title">3. Römork İçi Envanter</div>
-
-        <div class="counter-row">
-            <div class="counter-label">Spanzet (Kayış)</div>
-            <div class="counter-controls">
-                <button type="button" class="btn-step" data-target="spanzet" data-step="-1">−</button>
-                <input type="number" id="spanzet" class="counter-input" value="0" min="0" inputmode="numeric">
-                <button type="button" class="btn-step plus" data-target="spanzet" data-step="1">+</button>
-            </div>
-        </div>
-
-        <div class="counter-row">
-            <div class="counter-label">Gerdirme Makinası<span class="counter-sub">Cırcır mekanizması</span></div>
-            <div class="counter-controls">
-                <button type="button" class="btn-step" data-target="gerdirme" data-step="-1">−</button>
-                <input type="number" id="gerdirme" class="counter-input" value="0" min="0" inputmode="numeric">
-                <button type="button" class="btn-step plus" data-target="gerdirme" data-step="1">+</button>
-            </div>
-        </div>
-
-        <div class="counter-row">
-            <div class="counter-label">Köşebent</div>
-            <div class="counter-controls">
-                <button type="button" class="btn-step" data-target="kosebent" data-step="-1">−</button>
-                <input type="number" id="kosebent" class="counter-input" value="0" min="0" inputmode="numeric">
-                <button type="button" class="btn-step plus" data-target="kosebent" data-step="1">+</button>
-            </div>
-        </div>
-
-        <div class="counter-row">
-            <div class="counter-label">Ştanga (Yük Tutucu)</div>
-            <div class="counter-controls">
-                <button type="button" class="btn-step" data-target="stanga" data-step="-1">−</button>
-                <input type="number" id="stanga" class="counter-input" value="0" min="0" inputmode="numeric">
-                <button type="button" class="btn-step plus" data-target="stanga" data-step="1">+</button>
-            </div>
-        </div>
-
-        <div class="counter-row">
-            <div class="counter-label">Stepne</div>
-            <div class="counter-controls">
-                <button type="button" class="btn-step" data-target="stepne" data-step="-1">−</button>
-                <input type="number" id="stepne" class="counter-input" value="0" min="0" inputmode="numeric">
-                <button type="button" class="btn-step plus" data-target="stepne" data-step="1">+</button>
-            </div>
-        </div>
-
-        <div style="margin-top: 14px;">
-            <label class="field-label">Yan Çıta Durumu</label>
-            <div class="chip-group">
-                <button type="button" id="btnCitaOk" class="chip-btn active-ok" data-cita="ok">✅ Tam (Eksik Yok)</button>
-                <button type="button" id="btnCitaMissing" class="chip-btn" data-cita="missing">⚠️ Eksik Var</button>
-            </div>
-
-            <div id="citaMissingBox" class="counter-row hidden" style="background:#fef2f2; padding:10px; border-radius:10px; border:1px solid #fecaca;">
-                <div class="counter-label" style="color:#991b1b;">Eksik Yan Çıta Adedi</div>
-                <div class="counter-controls">
-                    <button type="button" class="btn-step" data-target="eksikCita" data-step="-1">−</button>
-                    <input type="number" id="eksikCita" class="counter-input" value="1" min="1" inputmode="numeric">
-                    <button type="button" class="btn-step plus" data-target="eksikCita" data-step="1">+</button>
-                </div>
-            </div>
-        </div>
+  <div class="card">
+    <div class="ttl">3. Römork İçi Envanter</div>
+    <div class="row"><div class="lbl">Spanzet (Kayış)</div><div class="ctrls"><button type="button" class="step" onclick="chg('spanzet',-1)">−</button><input type="number" id="spanzet" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('spanzet',1)">+</button></div></div>
+    <div class="row"><div class="lbl">Gerdirme Makinası<span class="sub">Cırcır mekanizması</span></div><div class="ctrls"><button type="button" class="step" onclick="chg('gerdirme',-1)">−</button><input type="number" id="gerdirme" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('gerdirme',1)">+</button></div></div>
+    <div class="row"><div class="lbl">Köşebent</div><div class="ctrls"><button type="button" class="step" onclick="chg('kosebent',-1)">−</button><input type="number" id="kosebent" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('kosebent',1)">+</button></div></div>
+    <div class="row"><div class="lbl">Ştanga (Yük Tutucu)</div><div class="ctrls"><button type="button" class="step" onclick="chg('stanga',-1)">−</button><input type="number" id="stanga" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('stanga',1)">+</button></div></div>
+    <div class="row"><div class="lbl">Stepne</div><div class="ctrls"><button type="button" class="step" onclick="chg('stepne',-1)">−</button><input type="number" id="stepne" class="num" value="0" min="0" inputmode="numeric"><button type="button" class="step pl" onclick="chg('stepne',1)">+</button></div></div>
+    <div style="margin-top:12px">
+      <label>Yan Çıta Durumu</label>
+      <div class="grid2">
+        <button type="button" id="bCitaOk" class="chip ok" onclick="setCita(false)">✅ Tam (Eksik Yok)</button>
+        <button type="button" id="bCitaBad" class="chip" onclick="setCita(true)">⚠️ Eksik Var</button>
+      </div>
+      <div id="citaBox" class="row hid" style="background:#fef2f2;padding:10px;border-radius:10px;border:1px solid #fecaca">
+        <div class="lbl" style="color:#991b1b">Eksik Yan Çıta Adedi</div>
+        <div class="ctrls"><button type="button" class="step" onclick="chg('eksikCita',-1)">−</button><input type="number" id="eksikCita" class="num" value="1" min="1" inputmode="numeric"><button type="button" class="step pl" onclick="chg('eksikCita',1)">+</button></div>
+      </div>
     </div>
+  </div>
 
-    <div class="card">
-        <div class="section-title">4. Arıza / Eksik ve İlgili Birim</div>
-
-        <label class="field-label">Varsa Arızaları Seçin (Birden fazla seçilebilir)</label>
-        <div class="chip-group" id="issueGroup">
-            <button type="button" class="chip-btn" data-issue="Çatı halatları kopuk">Çatı halatı kopuk</button>
-            <button type="button" class="chip-btn" data-issue="Tente rayı arızalı/kırık">Tente rayı kırık/takılıyor</button>
-            <button type="button" class="chip-btn" data-issue="Tente yırtık/hasarlı">Tente yırtık</button>
-            <button type="button" class="chip-btn" data-issue="Kapı/Kilit arızalı">Kapı / Kilit arızalı</button>
-            <button type="button" class="chip-btn" data-issue="Lastik/Hava/Elektrik arızası">Lastik / Hava / Elektrik</button>
-            <button type="button" class="chip-btn" data-issue="Mühür/Gümrük halatı sorunu">Gümrük halatı sorunu</button>
-        </div>
-
-        <label class="field-label" for="extraNote">Ek Açıklama (İsteğe Bağlı)</label>
-        <textarea id="extraNote" rows="2" placeholder="Varsa diğer eksikler veya detaylar..."></textarea>
-
-        <label class="field-label" for="mentionInput">Bilgi Verilecek Kişi / Birim (İsteğe Bağlı)</label>
-        <div class="chip-group three-col">
-            <button type="button" class="chip-btn" data-mention="Kademe">+ Kademe</button>
-            <button type="button" class="chip-btn" data-mention="Operasyon">+ Operasyon</button>
-            <button type="button" class="chip-btn" data-mention="Filo Sorumlusu">+ Filo</button>
-        </div>
-        <input type="text" id="mentionInput" placeholder="Örn: Ozan Gül - Kademe">
-        <div class="helper-note">
-            💡 <strong>Etiketleme İpucu:</strong> WhatsApp açılınca kişiye bildirim gitmesi için mesajda <strong>@</strong> yazıp gruptan ismini seçebilirsiniz.
-        </div>
+  <div class="card">
+    <div class="ttl">4. Arıza / Eksik ve İlgili Birim</div>
+    <label>Varsa Arızaları Seçin</label>
+    <div class="grid2" id="issGrp">
+      <button type="button" class="chip" onclick="togIss(this,'Çatı halatları kopuk')">Çatı halatı kopuk</button>
+      <button type="button" class="chip" onclick="togIss(this,'Tente rayı arızalı/kırık')">Tente rayı kırık</button>
+      <button type="button" class="chip" onclick="togIss(this,'Tente yırtık/hasarlı')">Tente yırtık</button>
+      <button type="button" class="chip" onclick="togIss(this,'Kapı/Kilit arızalı')">Kapı / Kilit arızalı</button>
+      <button type="button" class="chip" onclick="togIss(this,'Lastik/Hava/Elektrik arızası')">Lastik / Hava / Elektrik</button>
+      <button type="button" class="chip" onclick="togIss(this,'Gümrük halatı sorunu')">Gümrük halatı sorunu</button>
     </div>
-
-    <div id="alertBox" class="alert-box"></div>
-
-    <button type="button" id="btnWhatsapp" class="btn-main btn-whatsapp">
-        📲 WhatsApp'ı Aç ve Gönder
-    </button>
-
-    <button type="button" id="btnCopy" class="btn-main btn-copy">
-        📋 Kopyala (Fotoğraf Altına Yapıştır)
-    </button>
-
-    <button type="button" id="btnReset" class="btn-main btn-reset">
-        🔄 Yeni Rapor İçin Temizle
-    </button>
-
-    <div class="footer">
-        Tamamen cihazınızda çalışır, veri toplamaz. Fotoğrafları eklemeyi unutmayın.
+    <label>Ek Açıklama (İsteğe Bağlı)</label>
+    <textarea id="extra" rows="2" placeholder="Varsa diğer eksikler..."></textarea>
+    <label>Bilgi Verilecek Kişi / Birim</label>
+    <div class="grid3">
+      <button type="button" class="chip" onclick="addM('Kademe')">+ Kademe</button>
+      <button type="button" class="chip" onclick="addM('Operasyon')">+ Operasyon</button>
+      <button type="button" class="chip" onclick="addM('Filo Sorumlusu')">+ Filo</button>
     </div>
+    <input type="text" id="ment" placeholder="Örn: Ozan Gül - Kademe">
+    <div class="note">💡 WhatsApp açılınca kişiye bildirim gitmesi için mesajda <strong>@</strong> yazıp listeden seçebilirsiniz.</div>
+  </div>
+
+  <div id="alrt" class="alrt"></div>
+  <button type="button" class="btnm wa" onclick="sendWA()">📲 WhatsApp'ı Aç ve Gönder</button>
+  <button type="button" class="btnm cp" onclick="copyRep()">📋 Kopyala (Fotoğraf Altına Yapıştır)</button>
+  <button type="button" class="btnm rs" onclick="rst()">🔄 Yeni Rapor İçin Temizle</button>
 </div>
 
 <script>
-(function () {
-    var selectedAction = "Boşaltma Sonrası";
-    var hasCitaMissing = false;
-    var selectedIssues = [];
+var act = "Boşaltma Sonrası";
+var citaBad = false;
+var iss = [];
 
-    function getStore(key) {
-        try {
-            return window.localStorage.getItem(key);
-        } catch (e) {
-            return null;
-        }
-    }
+function msg(t, err) {
+  var b = document.getElementById("alrt");
+  b.textContent = t;
+  b.className = "alrt " + (err ? "e" : "s");
+  b.style.display = "block";
+  setTimeout(function(){ b.style.display = "none"; }, 4500);
+}
 
-    function setStore(key, val) {
-        try {
-            window.localStorage.setItem(key, val);
-        } catch (e) {}
-    }
+function saveDrv() {
+  var n = document.getElementById("dName").value.trim().toUpperCase();
+  var p = document.getElementById("tPlate").value.trim().toUpperCase();
+  if (!n || !p) { msg("Lütfen Ad Soyad ve Çekici Plakasını yazın.", true); return; }
+  try { localStorage.setItem("ht_n", n); localStorage.setItem("ht_p", p); } catch(e) {}
+  showDrv(n, p);
+  msg("✅ Bilgileriniz telefonunuza kaydedildi.", false);
+}
 
-    function showAlert(msg, isError) {
-        var box = document.getElementById("alertBox");
-        box.textContent = msg;
-        box.className = "alert-box " + (isError ? "alert-error" : "alert-success");
-        box.style.display = "block";
-        window.clearTimeout(box._timer);
-        box._timer = window.setTimeout(function () {
-            box.style.display = "none";
-        }, 5000);
-    }
+function showDrv(n, p) {
+  document.getElementById("outName").textContent = n;
+  document.getElementById("outPlate").textContent = p;
+  document.getElementById("dSaved").classList.remove("hid");
+  document.getElementById("dEdit").classList.add("hid");
+}
 
-    function showSavedDriverView(name, plate) {
-        document.getElementById("displayDriverName").textContent = name;
-        document.getElementById("displayTruckPlate").textContent = plate;
-        document.getElementById("driverSavedView").classList.remove("hidden");
-        document.getElementById("driverEditView").classList.add("hidden");
-    }
+function editDrv() {
+  document.getElementById("dSaved").classList.add("hid");
+  document.getElementById("dEdit").classList.remove("hid");
+}
 
-    function editDriverInfo() {
-        document.getElementById("driverSavedView").classList.add("hidden");
-        document.getElementById("driverEditView").classList.remove("hidden");
-    }
+function setAct(el, v) {
+  act = v;
+  var bs = document.getElementById("actGrp").getElementsByTagName("button");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.remove("act");
+  el.classList.add("act");
+}
 
-    function initDriver() {
-        var savedName = getStore("ht_driver_name");
-        var savedPlate = getStore("ht_truck_plate");
-        if (savedName && savedPlate) {
-            document.getElementById("driverName").value = savedName;
-            document.getElementById("truckPlate").value = savedPlate;
-            showSavedDriverView(savedName, savedPlate);
-        }
-    }
+function chg(id, d) {
+  var el = document.getElementById(id);
+  var v = (parseInt(el.value, 10) || 0) + d;
+  var m = parseInt(el.min, 10) || 0;
+  el.value = v < m ? m : v;
+}
 
-    function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).catch(function () {});
-            return true;
-        }
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        var ok = false;
-        try {
-            ok = document.execCommand("copy");
-        } catch (e) {
-            ok = false;
-        }
-        document.body.removeChild(ta);
-        return ok;
-    }
+function setCita(bad) {
+  citaBad = bad;
+  document.getElementById("bCitaOk").className = bad ? "chip" : "chip ok";
+  document.getElementById("bCitaBad").className = bad ? "chip bad" : "chip";
+  document.getElementById("citaBox").className = bad ? "row" : "row hid";
+}
 
-    function buildReportText() {
-        var driverName = (document.getElementById("driverName").value || getStore("ht_driver_name") || "").trim().toUpperCase();
-        var truckPlate = (document.getElementById("truckPlate").value || getStore("ht_truck_plate") || "").trim().toUpperCase();
-        var trailerPlate = document.getElementById("trailerPlate").value.trim().toUpperCase();
-        var locationInfo = document.getElementById("locationInfo").value.trim();
+function togIss(el, v) {
+  var i = iss.indexOf(v);
+  if (i > -1) { iss.splice(i, 1); el.classList.remove("bad"); }
+  else { iss.push(v); el.classList.add("bad"); }
+}
 
-        if (!driverName || !truckPlate) {
-            showAlert("⚠️ Lütfen önce 1. bölümden Ad Soyad ve Çekici Plakanızı kaydedin.", true);
-            editDriverInfo();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            return null;
-        }
+function addM(r) {
+  var el = document.getElementById("ment");
+  var c = el.value.trim();
+  if (!c) el.value = r;
+  else if (c.indexOf(r) === -1) el.value = c + ", " + r;
+}
 
-        if (!trailerPlate) {
-            showAlert("⚠️ Lütfen Römork Plakasını girin.", true);
-            document.getElementById("trailerPlate").focus();
-            return null;
-        }
+function makeTxt() {
+  var n = document.getElementById("dName").value.trim().toUpperCase();
+  var p = document.getElementById("tPlate").value.trim().toUpperCase();
+  var rp = document.getElementById("rPlate").value.trim().toUpperCase();
+  var lc = document.getElementById("loc").value.trim();
+  if (!n || !p) { msg("⚠️ Önce Ad Soyad ve Çekici Plakanızı kaydedin.", true); editDrv(); return null; }
+  if (!rp) { msg("⚠️ Lütfen Römork Plakasını girin.", true); return null; }
+  var cTxt = citaBad ? ("⚠️ " + (parseInt(document.getElementById("eksikCita").value,10)||1) + " adet eksik") : "✅ Eksik yok";
+  var L = [
+    "*RÖMORK KONTROL BİLDİRİMİ*",
+    "────────────────────",
+    "*Römork Plakası:* " + rp,
+    "*İşlem:* " + act
+  ];
+  if (lc) L.push("*Yer / Konum:* " + lc);
+  L.push("*Çekici:* " + p, "*Sürücü:* " + n, "────────────────────", "📦 *ENVANTER DURUMU*");
+  L.push("• Spanzet: " + (parseInt(document.getElementById("spanzet").value,10)||0) + " adet");
+  L.push("• Gerdirme Makinası: " + (parseInt(document.getElementById("gerdirme").value,10)||0) + " adet");
+  L.push("• Köşebent: " + (parseInt(document.getElementById("kosebent").value,10)||0) + " adet");
+  L.push("• Ştanga: " + (parseInt(document.getElementById("stanga").value,10)||0) + " adet");
+  L.push("• Stepne: " + (parseInt(document.getElementById("stepne").value,10)||0) + " adet");
+  L.push("• Yan Çıta: " + cTxt);
+  var ex = document.getElementById("extra").value.trim();
+  if (iss.length > 0 || ex) {
+    L.push("────────────────────", "🔧 *ARIZA / NOTLAR*");
+    for (var i = 0; i < iss.length; i++) L.push("• " + iss[i]);
+    if (ex) L.push("• " + ex);
+  }
+  var mn = document.getElementById("ment").value.trim();
+  if (mn) L.push("────────────────────", "🔔 *Bilgi:* @" + mn + " bilginiz olsun.");
+  return L.join("\n");
+}
 
-        var spanzet = parseInt(document.getElementById("spanzet").value
+function cpClip(t) {
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(function(){}); return true; }
+  var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.left = "-9999px";
+  document.body.appendChild(a); a.select(); var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(a); return ok;
+}
+
+function sendWA() {
+  var t = makeTxt(); if (!t) return;
+  cpClip(t);
+  window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(t);
+}
+
+function copyRep() {
+  var t = makeTxt(); if (!t) return;
+  if (cpClip(t)) msg("✅ Rapor kopyalandı! WhatsApp'a yapıştırabilirsiniz.", false);
+  else msg("❌ Kopyalanamadı, WhatsApp'ı Aç butonunu kullanın.", true);
+}
+
+function rst() {
+  document.getElementById("rPlate").value = "";
+  document.getElementById("loc").value = "";
+  document.getElementById("spanzet").value = "0";
+  document.getElementById("gerdirme").value = "0";
+  document.getElementById("kosebent").value = "0";
+  document.getElementById("stanga").value = "0";
+  document.getElementById("stepne").value = "0";
+  document.getElementById("eksikCita").value = "1";
+  document.getElementById("extra").value = "";
+  document.getElementById("ment").value = "";
+  setCita(false); iss = [];
+  var bs = document.getElementById("issGrp").getElementsByTagName("button");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.remove("bad");
+  setAct(document.getElementById("actGrp").getElementsByTagName("button")[0], "Boşaltma Sonrası");
+  msg("🔄 Form temizlendi.", false);
+}
+
+window.onload = function() {
+  try {
+    var n = localStorage.getItem("ht_n"), p = localStorage.getItem("ht_p");
+    if (n && p) { document.getElementById("dName").value = n; document.getElementById("tPlate").value = p; showDrv(n, p); }
+  } catch(e) {}
+};
+</script>
+</body>
+</html>
