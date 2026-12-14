@@ -13,16 +13,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .hdr p{margin:4px 0 0;font-size:13px;opacity:.9}
 .card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .ttl{font-size:14px;font-weight:800;color:#1e3a8a;text-transform:uppercase;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
-.subttl{font-size:13px;font-weight:700;color:#475569;margin:10px 0 6px}
-label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px solid #cbd5e1;border-radius:10px;margin-bottom:10px;font-family:inherit}
 .up{text-transform:uppercase;font-weight:700;letter-spacing:.5px}
 .dbar{display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:2px solid #bfdbfe;border-radius:10px;padding:11px}
 .btnsm{background:#1e3a8a;color:#fff;border:none;padding:9px 13px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:8px}
-.chip{padding:10px 4px;border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;text-align:center;line-height:1.25;word-break:break-word}
-.chip small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:2px}
+.chip{padding:12px 10px;border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-size:14px;font-weight:700;color:#0f172a;cursor:pointer;text-align:center;line-height:1.3}
+.stack .chip{text-align:left;padding:13px 14px;font-size:15px}
 .chip.act{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
 .chip.ok{background:#16a34a;color:#fff;border-color:#16a34a}
 .chip.bad{background:#dc2626;color:#fff;border-color:#dc2626}
@@ -49,7 +48,7 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
 <div class="wrap">
   <div class="hdr">
     <h1>🚛 Römork Kontrol Bildirimi</h1>
-    <p>Hızlı Envanter ve Arıza Rapor Formu (v4)</p>
+    <p>Hızlı Envanter ve Durum Rapor Formu (v5)</p>
   </div>
 
   <div class="card">
@@ -72,14 +71,17 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
     <div class="ttl">2. Römork ve İşlem</div>
     <label>Römork Plakası (Zorunlu)</label>
     <input type="text" id="rPlate" placeholder="Örn: 34 RBV 944" class="up">
+
     <label>Yapılan İşlem</label>
-    <div class="grid3" id="actGrp">
-      <button type="button" class="chip act" onclick="setAct(this,'Boşaltma Sonrası')">Boşaltma<br>Sonrası</button>
-      <button type="button" class="chip" onclick="setAct(this,'Yükleme Sonrası')">Yükleme<br>Sonrası</button>
-      <button type="button" class="chip" onclick="setAct(this,'Hazır Dorse Teslim')">Hazır Dorse<br>Teslim</button>
+    <div class="stack" id="actGrp">
+      <button type="button" class="chip act" onclick="setAct(this,'Yüklü Römork Teslim Alındı (Gümrüklü) - Boşaltma Sonrası')">Yüklü Römork Teslim Alındı (Gümrüklü) - Boşaltma Sonrası</button>
+      <button type="button" class="chip" onclick="setAct(this,'Yüklü Römork Teslim Alındı (Gümrüksüz) - Boşaltma Sonrası')">Yüklü Römork Teslim Alındı (Gümrüksüz) - Boşaltma Sonrası</button>
+      <button type="button" class="chip" onclick="setAct(this,'Boş Römork Teslim Alındı')">Boş Römork Teslim Alındı</button>
+      <button type="button" class="chip" onclick="setAct(this,'Boş Römork Bırakıldı')">Boş Römork Bırakıldı</button>
     </div>
+
     <label>Yer / Konum (İsteğe Bağlı)</label>
-    <input type="text" id="loc" placeholder="Örn: Slovakya, Romanya Arad">
+    <input type="text" id="loc" placeholder="Örn: Slovakya, Romanya Arad, Halkalı">
   </div>
 
   <div class="card">
@@ -103,50 +105,9 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
   </div>
 
   <div class="card">
-    <div class="ttl">4. Arıza / Eksik ve İlgili Birim</div>
-    <label>Varsa Arızaları Seçin</label>
-    <div class="grid2" id="issGrp">
-      <button type="button" class="chip" onclick="togIss(this,'Çatı halatları kopuk')">Çatı halatı kopuk</button>
-      <button type="button" class="chip" onclick="togIss(this,'Tente rayı arızalı/kırık')">Tente rayı kırık</button>
-      <button type="button" class="chip" onclick="togIss(this,'Tente yırtık/hasarlı')">Tente yırtık</button>
-      <button type="button" class="chip" onclick="togIss(this,'Kapı/Kilit arızalı')">Kapı / Kilit arızalı</button>
-      <button type="button" class="chip" onclick="togIss(this,'Lastik/Hava/Elektrik arızası')">Lastik / Hava / Elektrik</button>
-      <button type="button" class="chip" onclick="togIss(this,'Mühür/Gümrük halatı sorunu')">Gümrük halatı sorunu</button>
-    </div>
-    <label>Ek Açıklama (İsteğe Bağlı)</label>
-    <textarea id="extra" rows="2" placeholder="Varsa diğer eksikler..."></textarea>
-
-    <label>Bilgi Verilecek Kişi / Birim Seçin</label>
-    <div id="mentGrp">
-      <div class="subttl">İhracat - Operasyon</div>
-      <div class="grid3">
-        <button type="button" class="chip" onclick="togMent(this,'@+90 536 861 34 67 (Koray - İhracat Op.)')">Koray<small>İhracat Op.</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 555 859 95 01 (Kendal - İhracat Op.)')">Kendal<small>İhracat Op.</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 538 685 84 52 (Ali - İhracat Op.)')">Ali<small>İhracat Op.</small></button>
-      </div>
-
-      <div class="subttl">Yurtiçi - Operasyon</div>
-      <div class="grid2">
-        <button type="button" class="chip" onclick="togMent(this,'@+90 530 151 41 68 (Mert - Yurtiçi Op.)')">Mert<small>Yurtiçi Op.</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 538 543 94 02 (Yurtiçi Op.)')">Yurtiçi Op.<small>538 543 94 02</small></button>
-      </div>
-
-      <div class="subttl">Filo Yönetimi</div>
-      <div class="grid3">
-        <button type="button" class="chip" onclick="togMent(this,'@+90 533 699 82 69 (İbrahim Küçükçakır - Filo)')">İbrahim Küçükçakır<small>Filo Yönetimi</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 539 668 71 30 (Asım Bilge - Filo)')">Asım Bilge<small>Filo Yönetimi</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 555 859 95 17 (Batuhan Küçükçakır - Filo)')">Batuhan Küçükçakır<small>Filo Yönetimi</small></button>
-      </div>
-
-      <div class="subttl">Kademe</div>
-      <div class="grid2">
-        <button type="button" class="chip" onclick="togMent(this,'@+90 530 140 47 64 (Ozan - Kademe)')">Ozan<small>Kademe</small></button>
-        <button type="button" class="chip" onclick="togMent(this,'@+90 530 613 33 61 (Orhan - Kademe)')">Orhan<small>Kademe</small></button>
-      </div>
-    </div>
-
-    <input type="text" id="ment" placeholder="Varsa başka kişi adı yazın (İsteğe bağlı)">
-    <div class="note">💡 WhatsApp açılınca kişiye bildirim gitmesi için <strong>@</strong> işaretinin yanındaki numaranın ilk birkaç rakamını yazıp listeden seçebilirsiniz.</div>
+    <div class="ttl">4. Açıklama / Arıza ve Eksikler</div>
+    <label>Arıza, Hasar veya Eksik Notu (İsteğe Bağlı)</label>
+    <textarea id="extra" rows="3" placeholder="Varsa çatı halatı, tente rayı, lastik, mühür veya eksik ekipman detaylarını buraya yazın..."></textarea>
   </div>
 
   <div id="alrt" class="alrt"></div>
@@ -156,10 +117,8 @@ input[type="text"],textarea{width:100%;padding:12px;font-size:17px;border:2px so
 </div>
 
 <script>
-var act = "Boşaltma Sonrası";
+var act = "Yüklü Römork Teslim Alındı (Gümrüklü) - Boşaltma Sonrası";
 var citaBad = false;
-var iss = [];
-var ments = [];
 
 function msg(t, err) {
   var b = document.getElementById("alrt");
@@ -211,18 +170,6 @@ function setCita(bad) {
   document.getElementById("citaBox").className = bad ? "row" : "row hid";
 }
 
-function togIss(el, v) {
-  var i = iss.indexOf(v);
-  if (i > -1) { iss.splice(i, 1); el.classList.remove("bad"); }
-  else { iss.push(v); el.classList.add("bad"); }
-}
-
-function togMent(el, v) {
-  var i = ments.indexOf(v);
-  if (i > -1) { ments.splice(i, 1); el.classList.remove("act"); }
-  else { ments.push(v); el.classList.add("act"); }
-}
-
 function makeTxt() {
   var n = document.getElementById("dName").value.trim().toUpperCase();
   var p = document.getElementById("tPlate").value.trim().toUpperCase();
@@ -246,16 +193,8 @@ function makeTxt() {
   L.push("• Stepne: " + (parseInt(document.getElementById("stepne").value,10)||0) + " adet");
   L.push("• Yan Çıta: " + cTxt);
   var ex = document.getElementById("extra").value.trim();
-  if (iss.length > 0 || ex) {
-    L.push("────────────────────", "🔧 *ARIZA / NOTLAR*");
-    for (var i = 0; i < iss.length; i++) L.push("• " + iss[i]);
-    if (ex) L.push("• " + ex);
-  }
-  var mn = document.getElementById("ment").value.trim();
-  if (ments.length > 0 || mn) {
-    L.push("────────────────────", "🔔 *Bilgi:*");
-    for (var j = 0; j < ments.length; j++) L.push("• " + ments[j]);
-    if (mn) L.push("• @" + mn);
+  if (ex) {
+    L.push("────────────────────", "📝 *AÇIKLAMA / ARIZA NOTU*", "• " + ex);
   }
   return L.join("\n");
 }
@@ -290,13 +229,8 @@ function rst() {
   document.getElementById("stepne").value = "0";
   document.getElementById("eksikCita").value = "1";
   document.getElementById("extra").value = "";
-  document.getElementById("ment").value = "";
-  setCita(false); iss = []; ments = [];
-  var bs = document.getElementById("issGrp").getElementsByTagName("button");
-  for (var i = 0; i < bs.length; i++) bs[i].classList.remove("bad");
-  var ms = document.getElementById("mentGrp").getElementsByTagName("button");
-  for (var j = 0; j < ms.length; j++) ms[j].classList.remove("act");
-  setAct(document.getElementById("actGrp").getElementsByTagName("button")[0], "Boşaltma Sonrası");
+  setCita(false);
+  setAct(document.getElementById("actGrp").getElementsByTagName("button")[0], "Yüklü Römork Teslim Alındı (Gümrüklü) - Boşaltma Sonrası");
   msg("🔄 Form temizlendi.", false);
 }
 
@@ -308,5 +242,4 @@ window.onload = function() {
 };
 </script>
 </body>
-  </html>
-  
+</html>
