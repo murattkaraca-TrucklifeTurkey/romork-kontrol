@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hilal Trans - Römork Kontrol Bildirimi</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --whatsapp: #16a34a;
+            --whatsapp-dark: #15803d;
+            --copy: #0284c7;
+            --danger: #dc2626;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 12px;
+            padding-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--primary);
+            color: #fff;
+            padding: 16px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .header p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin: 0 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        label.field-label {
+            display: block;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 13px;
+            font-size: 17px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            background: #fff;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .uppercase-input {
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Sürücü Sabit Bilgi Bandı */
+        .driver-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .driver-info-text {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .btn-small {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Seçim Butonları (İşlem Türü, Yan Çıta, Arızalar) */
+        .chip-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chip-group.three-col {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .chip-btn {
+            padding: 12px 8px;
+            border: 2px solid var(--border);
+            background: #f8fafc;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+            line-height: 1.25;
+        }
+
+        .chip-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .chip-btn.active-danger {
+            background: var(--danger);
+            color: #fff;
+            border-color: var(--danger);
+        }
+
+        .chip-btn.active-ok {
+            background: var(--whatsapp);
+            color: #fff;
+            border-color: var(--whatsapp);
+        }
+
+        /* Büyük Artı / Eksi Sayaç Satırları */
+        .counter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .counter-row:last-child {
+            border-bottom: none;
+        }
+
+        .counter-label {
+            font-weight: 700;
+            font-size: 16px;
+            flex: 1;
+            padding-right: 8px;
+        }
+
+        .counter-sub {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-step {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: #f1f5f9;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .btn-step:active {
+            background: #cbd5e1;
+            transform: scale(0.96);
+        }
+
+        .btn-step.plus {
+            background: #dbeafe;
+            border-color: #93c5fd;
+            color: var(--primary-dark);
+        }
+
+        .counter-input {
+            width: 56px !important;
+            height: 48px;
+            text-align: center;
+            font-size: 20px !important;
+            font-weight: 800;
+            margin: 0 !important;
+            padding: 4px !important;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+        }
+
+        /* Ana Aksiyon Butonları */
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-main:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+        }
+
+        .btn-copy {
+            background: var(--copy);
+        }
+
+        .btn-reset {
+            background: #64748b;
+            padding: 12px;
+            font-size: 15px;
+            box-shadow: none;
+        }
+
+        .alert-box {
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 2px solid #86efac;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #fca5a5;
+        }
+
+        .helper-note {
+            font-size: 13px;
+            color: var(--muted);
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🚛 Römork Kontrol Bildirimi</h1>
+        <p>Hızlı Envanter ve Arıza Rapor Formu</p>
+    </div>
+
+    <!-- 1. SÜRÜCÜ BİLGİLERİ (CİHAZDA SAKLANIR) -->
+    <div class="card">
+        <div class="section-title">1. Sürücü ve Çekici Bilgisi</div>
+
+        <!-- Kayıtlı Görünüm -->
+        <div id="driverSavedView" class="driver-bar hidden">
+            <div class="driver-info-text">
+                <div><strong>Sürücü:</strong> <span id="displayDriverName"></span></div>
+                <div><strong>Çekici:</strong> <span id="displayTruckPlate"></span></div>
+            </div>
+            <button type="button" class="btn-small" onclick="editDriverInfo()">Değiştir</button>
+        </div>
+
+        <!-- Düzenleme Görünümü -->
+        <div id="driverEditView">
+            <label class="field-label" for="driverName">Adınız Soyadınız</label>
+            <input type="text" id="driverName" placeholder="Örn: AHMET YILMAZ" class="uppercase-input">
+
+            <label class="field-label" for="truckPlate">Çekici Plakanız</label>
+            <input type="text" id="truckPlate" placeholder="Örn: 34 PBF 953" class="uppercase-input">
+
+            <button type="button" class="btn-small" style="width:100%; padding:12px; font-size:16px;" onclick="saveDriverInfo()">
+                💾 Bilgilerimi Telefona Kaydet
+            </button>
+            <div class="helper-note">
+                Bilgileriniz sadece kendi telefonunuzda saklanır, bir daha yazmanız gerekmez.
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. RÖMORK VE İŞLEM BİLGİSİ -->
+    <div class="card">
+        <div class="section-title">2. Römork ve İşlem</div>
+
+        <label class="field-label" for="trailerPlate">Römork Plakası (Zorunlu)</label>
+        <input type="text" id="trailerPlate" placeholder="Örn: 34 RBV 944" class="uppercase-input">
+
+        <label class="field-label">Yapılan İşlem</label>
+        <div class="chip-group three-col" id="actionGroup">
+            <button type="button" class="chip-btn active" onclick="selectAction(this, 'Boşaltma Sonrası')">Boşaltma<br>Sonrası</button>
+            <button type="button" class="chip-btn" onclick="selectAction(this, 'Yükleme Sonrası')">Yükleme<br>Sonrası</button>
+            <button type="button" class="chip-btn" onclick="selectAction(this, 'Hazır Dorse Teslim')">Hazır Dorse<br>Teslim</button>
+        </div>
+
+        <label class="field-label" for="locationInfo">Yer / Konum (İsteğe Bağlı)</label>
+        <input type="text" id="locationInfo" placeholder="Örn: Slovakya, Romanya Arad, Halkalı Tren">
+    </div>
+
+    <!-- 3. ENVANTER SAYIMI -->
+    <div class="card">
+        <div class="section-title">3. Römork İçi Envanter</div>
+
+        <div class="counter-row">
+            <div class="counter-label">Spanzet (Kayış)</div>
+            <div class="counter-controls">
+                <button type="button" class="btn-step" onclick="stepVal('spanzet', -1)">−</button>
+                <input type="number" id="spanzet" class="counter-input" value="0" min="0" inputmode="numeric">
+                <button type="button" class="btn-step plus" onclick="stepVal('spanzet', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="counter-row">
+            <div class="counter-label">Gerdirme Makinası<span class="counter-sub">Cırcır mekanizması</span></div>
+            <div class="counter-controls">
+                <button type="button" class="btn-step" onclick="stepVal('gerdirme', -1)">−</button>
+                <input type="number" id="gerdirme" class="counter-input" value="0" min="0" inputmode="numeric">
+                <button type="button" class="btn-step plus" onclick="stepVal('gerdirme', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="counter-row">
+            <div class="counter-label">Köşebent</div>
+            <div class="counter-controls">
+                <button type="button" class="btn-step" onclick="stepVal('kosebent', -1)">−</button>
+                <input type="number" id="kosebent" class="counter-input" value="0" min="0" inputmode="numeric">
+                <button type="button" class="btn-step plus" onclick="stepVal('kosebent', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="counter-row">
+            <div class="counter-label">Ştanga (Yük Tutucu)</div>
+            <div class="counter-controls">
+                <button type="button" class="btn-step" onclick="stepVal('stanga', -1)">−</button>
+                <input type="number" id="stanga" class="counter-input" value="0" min="0" inputmode="numeric">
+                <button type="button" class="btn-step plus" onclick="stepVal('stanga', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="counter-row">
+            <div class="counter-label">Stepne</div>
+            <div class="counter-controls">
+                <button type="button" class="btn-step" onclick="stepVal('stepne', -1)">−</button>
+                <input type="number" id="stepne" class="counter-input" value="0" min="0" inputmode="numeric">
+                <button type="button" class="btn-step plus" onclick="stepVal('stepne', 1)">+</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+            <label class="field-label">Yan Çıta Durumu</label>
+            <div class="chip-group">
+                <button type="button" id="btnCitaOk" class="chip-btn active-ok" onclick="setCitaStatus(false)">✅ Tam (Eksik Yok)</button>
+                <button type="button" id="btnCitaMissing" class="chip-btn" onclick="setCitaStatus(true)">⚠️ Eksik Var</button>
+            </div>
+
+            <div id="citaMissingBox" class="counter-row hidden" style="background:#fef2f2; padding:10px; border-radius:10px; border:1px solid #fecaca;">
+                <div class="counter-label" style="color:#991b1b;">Eksik Yan Çıta Adedi</div>
+                <div class="counter-controls">
+                    <button type="button" class="btn-step" onclick="stepVal('eksikCita', -1)">−</button>
+                    <input type="number" id="eksikCita" class="counter-input" value="1" min="1" inputmode="numeric">
+                    <button type="button" class="btn-step plus" onclick="stepVal('eksikCita', 1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ARIZA / HASAR VE İLGİLİ KİŞİ -->
+    <div class="card">
+        <div class="section-title">4. Arıza / Eksik ve İlgili Birim</div>
+
+        <label class="field-label">Varsa Arızaları Seçin (Birden fazla seçilebilir)</label>
+        <div class="chip-group" id="issueGroup">
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Çatı halatları kopuk')">Çatı halatı kopuk</button>
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Tente rayı arızalı/kırık')">Tente rayı kırık/takılıyor</button>
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Tente yırtık/hasarlı')">Tente yırtık</button>
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Kapı/Kilit arızalı')">Kapı / Kilit arızalı</button>
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Lastik/Hava/Elektrik arızası')">Lastik / Hava / Elektrik</button>
+            <button type="button" class="chip-btn" onclick="toggleIssue(this, 'Mühür/Gümrük halatı sorunu')">Gümrük halatı sorunu</button>
+        </div>
+
+        <label class="field-label" for="extraNote">Ek Açıklama (İsteğe Bağlı)</label>
+        <textarea id="extraNote" rows="2" placeholder="Varsa diğer eksikler veya detaylar..."></textarea>
+
+        <label class="field-label" for="mentionInput">Bilgi Verilecek Kişi / Birim (İsteğe Bağlı)</label>
+        <div class="chip-group three-col">
+            <button type="button" class="chip-btn" onclick="addMention('Kademe')">+ Kademe</button>
+            <button type="button" class="chip-btn" onclick="addMention('Operasyon')">+ Operasyon</button>
+            <button type="button" class="chip-btn" onclick="addMention('Filo Sorumlusu')">+ Filo</button>
+        </div>
+        <input type="text" id="mentionInput" placeholder="Örn: Ozan Gül - Kademe">
+        <div class="helper-note">
+            💡 <strong>Etiketleme İpucu:</strong> WhatsApp açılınca kişiye bildirim gitmesi için mesajda <strong>@</strong> yazıp gruptan ismini seçebilirsiniz.
+        </div>
+    </div>
+
+    <!-- UYARI MESAJI -->
+    <div id="alertBox" class="alert-box"></div>
+
+    <!-- GÖNDERİM BUTONLARI -->
+    <button type="button" class="btn-main btn-whatsapp" onclick="sendToWhatsApp()">
+        📲 WhatsApp'ı Aç ve Gönder
+    </button>
+
+    <button type="button" class="btn-main btn-copy" onclick="copyReport()">
+        📋 Kopyala (Fotoğraf Altına Yapıştır)
+    </button>
+
+    <button type="button" class="btn-main btn-reset" onclick="resetForm()">
+        🔄 Yeni Rapor İçin Temizle
+    </button>
+
+    <div class="footer">
+        Tamamen cihazınızda çalışır, veri toplamaz. Fotoğrafları eklemeyi unutmayın.
+    </div>
+</div>
+
+<script>
+    let selectedAction = "Boşaltma Sonrası";
+    let hasCitaMissing = false;
+    let selectedIssues = [];
+
+    // Sayfa açıldığında kayıtlı sürücü bilgilerini yükle
+    window.onload = function () {
+        const savedName = localStorage.getItem('ht_driver_name');
+        const savedPlate = localStorage.getItem('ht_truck_plate');
+        if (savedName && savedPlate) {
+            document.getElementById('driverName').value = savedName;
+            document.getElementById('truckPlate').value = savedPlate;
+            showSavedDriverView(savedName, savedPlate);
+        }
+    };
+
+    function saveDriverInfo() {
+        const name = document.getElementById('driverName').value.trim().toUpperCase();
+        const plate = document.getElementById('truckPlate').value.trim().toUpperCase();
+        if (!name || !plate) {
+            showAlert("Lütfen Ad Soyad ve Çekici Plakasını yazın.", true);
+            return;
+        }
+        localStorage.setItem('ht_driver_name', name);
+        localStorage.setItem('ht_truck_plate', plate);
+        showSavedDriverView(name, plate);
+        showAlert("✅ Bilgileriniz telefonunuza kaydedildi.", false);
+    }
+
+    function showSavedDriverView(name, plate) {
+        document.getElementById('displayDriverName').textContent = name;
+        document.getElementById('displayTruckPlate').textContent = plate;
+        document.getElementById('driverSavedView').classList.remove('hidden');
+        document.getElementById('driverEditView').classList.add('hidden');
+    }
+
+    function editDriverInfo() {
+        document.getElementById('driverSavedView').classList.add('hidden');
+        document.getElementById('driverEditView').classList.remove('hidden');
+    }
+
+    function selectAction(btn, actionText) {
+        selectedAction = actionText;
+        const buttons = document.getElementById('actionGroup').querySelectorAll('.chip-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function stepVal(id, delta) {
+        const el = document.getElementById(id);
+        let val = parseInt(el.value, 10) || 0;
+        const minVal = parseInt(el.min, 10) || 0;
+        val = Math.max(minVal, val + delta);
+        el.value = val;
+    }
+
+    function setCitaStatus(isMissing) {
+        hasCitaMissing = isMissing;
+        const btnOk = document.getElementById('btnCitaOk');
+     
